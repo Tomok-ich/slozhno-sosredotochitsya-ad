@@ -32,6 +32,9 @@ function setTheme(theme) {
 }
 
 function setActiveButton(buttonsArray, theme) {
+  document.body.classList.remove('theme-light', 'theme-dark', 'theme-auto');
+  document.body.classList.add(`theme-${theme || 'auto'}`);
+
   buttonsArray.forEach((button) => {
     button.classList.remove('header__theme-menu-button_active');
     button.removeAttribute('disabled');
